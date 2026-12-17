@@ -1777,7 +1777,7 @@ if(CONFIG.SKIP_LOGIN) enterDesktop();
   o.style.cssText='position:fixed;inset:0;z-index:99999;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(20,30,34,.95);color:#fff;text-align:center;padding:24px;font:600 19px/1.6 sans-serif';
   o.innerHTML='<svg class="ph" width="84" height="84" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M10.5 18.5h3"/></svg><div>\uD3F0\uC744 \uAC00\uB85C\uB85C \uB3CC\uB824\uC11C \uBD10 \uC8FC\uC138\uC694</div><div style="font-size:13px;font-weight:400;opacity:.75">\uC774 \uC0AC\uC774\uD2B8\uB294 \uAC00\uB85C \uD654\uBA74\uC5D0 \uB9DE\uCDB0 \uB9CC\uB4E4\uC5B4\uC84C\uC5B4\uC694</div><div style="display:flex;gap:10px;margin-top:6px"><button type="button" class="rhfs" style="background:#0f9d86;color:#fff">\uC804\uCCB4 \uD654\uBA74\uC73C\uB85C \uAC00\uB85C \uBCF4\uAE30</button><button type="button" class="rhno" style="background:#e9eeed;color:#1f2a2e">\uADF8\uB0E5 \uBCFC\uAC8C\uC694</button></div>';
   document.body.appendChild(o);
-  const chk=()=>{ const portrait=innerHeight>innerWidth, phone=Math.min(innerWidth,innerHeight)<700; o.style.display=(portrait&&phone&&!dismissed)?'flex':'none'; };
+  const chk=()=>{ const portrait=innerHeight>innerWidth, phone=Math.min(innerWidth,innerHeight)<700; o.style.display='none'; /* 세로 경고창 사용 안 함 */ };
   o.querySelector('.rhno').onclick=()=>{ dismissed=true; chk(); };
   o.querySelector('.rhfs').onclick=async()=>{
     try{ const el=document.documentElement; if(el.requestFullscreen) await el.requestFullscreen(); else if(el.webkitRequestFullscreen) el.webkitRequestFullscreen(); }catch(_){}
